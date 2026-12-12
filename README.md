@@ -386,7 +386,7 @@ GND  ---| GND                |
 
 ---
 
-## Expected Output
+## Output
 
 ### Low Water Level
 
