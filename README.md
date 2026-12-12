@@ -386,7 +386,27 @@ GND  ---| GND                |
 
 ---
 
-## Output
+## Working
+
+The potentiometer produces an analog voltage that represents the water level in the tank.
+
+The STM32 reads this analog voltage through the **PA0 ADC input**. Since the ADC has a **12-bit resolution**, the analog signal is converted into a digital value between **0 and 4095**.
+
+The ADC value is converted into water-level percentage using:
+
+`Water Level (%) = (ADC Value × 100) / 4095`
+
+The STM32 then classifies the water level as:
+
+- **0–30% → LOW**
+- **31–70% → MEDIUM**
+- **71–100% → HIGH**
+
+The ADC value, percentage, and water-level status are transmitted through **USART2** and displayed on the **Wokwi Serial Monitor**.
+
+
+## OUTPUT
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/5d719df4-f2c6-41f7-904c-c4fbc20b5a4a" />
 
 ### Low Water Level
 
@@ -411,29 +431,6 @@ ADC Value: 3500
 Water Level: 85%
 Status: HIGH
 ~~~
-
-
-## Working
-
-The potentiometer produces an analog voltage that represents the water level in the tank.
-
-The STM32 reads this analog voltage through the **PA0 ADC input**. Since the ADC has a **12-bit resolution**, the analog signal is converted into a digital value between **0 and 4095**.
-
-The ADC value is converted into water-level percentage using:
-
-`Water Level (%) = (ADC Value × 100) / 4095`
-
-The STM32 then classifies the water level as:
-
-- **0–30% → LOW**
-- **31–70% → MEDIUM**
-- **71–100% → HIGH**
-
-The ADC value, percentage, and water-level status are transmitted through **USART2** and displayed on the **Wokwi Serial Monitor**.
-
-
-## OUTPUT
-<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/5d719df4-f2c6-41f7-904c-c4fbc20b5a4a" />
 
 
 ## Result
